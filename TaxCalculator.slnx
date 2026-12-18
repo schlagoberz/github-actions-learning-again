@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaxCalculator.Tests/TaxCalculator.Tests.csproj" Id="35527ba7-db2c-497e-9695-b4fa5654f9ea" />
+  <Project Path="TaxCalculator/TaxCalculator.csproj" />
+</Solution>
