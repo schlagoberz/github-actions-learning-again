@@ -4,11 +4,8 @@ public class RemoteSteuersatzProvider : ISteuersatzProvider
 {
     public async Task<double> GetUmsatzsteuersatzAsync(UmsatzsteuersatzTyp typ)
     {
-#pragma warning disable CS0219 // Variable is assigned but its value is never used
-        const string apiKey = "a9K2mP8xQ4vL7nR1zW5jC==";
-#pragma warning restore CS0219 // Variable is assigned but its value is never used
-
-        // An API Calls with the hard-coded key
+        // An API call, key is provided somewhere else and not hard-coded
+        // ...
         await Task.Delay(1000);
         var steuersatz = typ switch
         {
