@@ -19,14 +19,26 @@ jobs:
           dotnet tool restore
           dotnet csharpier check .
 
-  build_and_test:
+  scan_leaked_secrets:
     needs: check_formatting
+    name: Detect leaked secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build_and_test:
+    needs: scan_leaked_secrets
     runs-on: ubuntu-latest
     name: Build and test
     steps:
       - uses: actions/checkout@v6
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Restore dependencies
