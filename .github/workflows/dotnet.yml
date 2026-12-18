@@ -48,7 +48,7 @@ jobs:
           path: ./coverage/**/coverage.cobertura.xml
 
   build_and_test:
-    needs: scan_leaked_secrets
+    needs: check_code_coverage
     runs-on: ubuntu-latest
     name: Build and test
     steps:
