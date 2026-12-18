@@ -8,7 +8,11 @@ public class UmsatzsteuerRechnerTests
     [InlineData(1, Umsatzsteuersatz.Null, 1)]
     [InlineData(1, Umsatzsteuersatz.Ermaessigt, 1.07)]
     [InlineData(1, Umsatzsteuersatz.Regel, 1.19)]
-    public void BerechneBrutto_should_calculate_the_brutto_figure_based_on_nett_and_tax_rate(double netto, Umsatzsteuersatz steuersatz, double expectedBrutto)
+    public void BerechneBrutto_should_calculate_the_brutto_figure_based_on_nett_and_tax_rate(
+        double netto,
+        Umsatzsteuersatz steuersatz,
+        double expectedBrutto
+    )
     {
         UmsatzsteuerRechner.BerechneBrutto(netto, steuersatz).Should().Be(expectedBrutto);
     }
