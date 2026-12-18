@@ -1,6 +1,6 @@
 ﻿namespace TaxCalculator;
 
-public enum Umsatzsteuersatz
+public enum UmsatzsteuersatzTyp
 {
     Null,
     Ermaessigt,
